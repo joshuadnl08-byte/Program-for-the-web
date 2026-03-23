@@ -1,27 +1,542 @@
-<html lang="en">
-
+<!DOCTYPE html>
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" 
-          content="width=device-width, initial-scale=1.0">
-    <title>Handle Form Data</title>
-    <link rel="stylesheet" href="style.css">
+<style>
+  .Intro {
+  text-align: center;
+  margin: 20px;
+  font-family: 'Arial', sans-serif;
+  color: #333;
+}
+.Intro h1 {
+  font-size: 36px;
+  margin-bottom: 10px;
+} 
+.Intro p {
+  font-size: 18px;
+  color: #666;
+}
+.tools {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: #1e1e2f;
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  flex-wrap: wrap;
+}
+.tools button {
+  background: #3a3a5c;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.3s ease, transform 0.2s ease;
+}
+.tools input {
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 16px;
+  width: 200px;
+}
+.container {
+  display: grid;
+  grid-template-columns: 200px 300px 800px 500px 300px 150px ;
+  background-color: rgb(124, 104, 30);
+  padding: 10px;
+}
+.container div {
+  background-color: #000000;
+  border: 1px solid rgb(124, 104, 30);
+  color:azure ;
+  padding: 15px;
+  font-size: 35px;
+  text-align: center;
+}
+.header {
+  display: grid;
+  grid-template-columns: 200px 300px 800px 500px 300px 150px ;
+  background-color: rgb(124, 104, 30);
+  padding: 10px;
+  font-weight: bold; 
+}
+.header div {
+  background-color: #000000;
+  border: 1px solid rgb(124, 104, 30);
+  color:azure ;
+  padding: 15px;
+  font-size: 35px;
+  text-align: center;
+}
+</style>
 </head>
-
 <body>
-    <h1>Handle Form Data</h1>
-    <form action="/submit" method="post">
-        <label for="name">Name:</label>
-        <input type="text" id="name" name="name" 
-               placeholder="Enter Your Name" required>
-        <br>
-        <label for="email">Email:</label>
-        <input type="email" id="email" name="email" 
-               placeholder="Enter Your Email" required>
-        <br>
-        <button type="submit">Submit</button>
-    </form>
-</body>
+<div class="Intro">
+<h1>Top 40 French Recipes</h1>
+<p>These french recipes are described by type, time to cook</p>
+</div>
+<div class="tools">
+<input type="text" id="searchInput" placeholder="Search..." onkeyup="searchItems()">
+<button onclick="sortByName()">Sort A-Z</button>
+<button onclick="sortByNumber()">Sort 1-40</button>
+<button onclick="sortByNumberDown()">Sort 40-1</button>
+<button onclick="sortByTime()">Sort by Cooking Time</button>
+</div>
+<script> // Function to sort by Name
+function sortByName() {
+  let container = document.querySelector(".mainContainer");
+  let items = Array.from(container.children);
 
+  items.sort((a, b) => {
+    let nameA = a.querySelector(".name").innerText.toLowerCase();
+    let nameB = b.querySelector(".name").innerText.toLowerCase();
+    return nameA.localeCompare(nameB);
+  });
+
+  items.forEach(item => container.appendChild(item));
+}
+</script>
+
+<script> // Function to sort by Number
+function sortByNumber() {
+  let container = document.querySelector(".mainContainer");
+  let items = Array.from(container.children);
+
+  items.sort((a, b) => {
+    let numA = parseInt(a.querySelector(".number").innerText);
+    let numB = parseInt(b.querySelector(".number").innerText);
+    return numA - numB;
+  });
+
+  items.forEach(item => container.appendChild(item));
+}
+</script>
+
+<script> // Function to sort by Number in descending order
+function sortByNumberDown() {
+  let container = document.querySelector(".mainContainer");
+  let items = Array.from(container.children);
+
+  items.sort((a, b) => {
+    let numA = parseInt(a.querySelector(".number").innerText);
+    let numB = parseInt(b.querySelector(".number").innerText);
+    return numB - numA;
+  });
+
+  items.forEach(item => container.appendChild(item));
+}
+</script>
+
+<script> // Function to search items by name
+function searchItems() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let items = document.querySelectorAll(".container");
+
+  items.forEach(item => {
+    let name = item.querySelector(".name").innerText.toLowerCase();
+
+    if (name.includes(input)) {
+      item.style.display = "";
+    } else {
+      item.style.display = "none";
+    }
+  });
+}
+</script>
+
+<script>// Function to sort by Cooking Time
+function sortByTime() {
+  let container = document.querySelector(".mainContainer");
+  let items = Array.from(container.children);
+
+  items.sort((a, b) => {
+    let timeA = parseInt(a.querySelector(".time").innerText);
+    let timeB = parseInt(b.querySelector(".time").innerText);
+    return timeA - timeB;
+  });
+
+  items.forEach(item => container.appendChild(item));
+}
+</script>
+<datalist>
+  
+</datalist>
+<div class="header">
+ <div>Number</div>
+  <div>Name</div>
+  <div>Photo</div>
+  <div>Description</div>  
+  <div>Cooking.Time</div>
+  <div>Type</div>
+</div>
+
+<div class="mainContainer">
+<div class="container">
+  <div class="number">1</div>
+  <div class="name">Clair Obscur : Expédition 33</div>
+  <div><img src="Photos/Clair Obscur.jpg"></div>
+  <div>What did you expect ? They're always first</div>  
+  <div class="time">1740m</div>
+  <div>Game</div>
+</div>
+
+
+<div class="container">
+  <div class="number">2</div>
+  <div class="name">Quiche Lorraine</div>
+  <div><img src="Photos/Quiche Lorraine.jpg"></div>
+  <div>Quiche Lorraine is a classic savory tart made with a buttery pastry crust filled with a rich custard of eggs, cream, bacon, and cheese.</div>  
+  <div class="time">55m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">3</div>
+  <div class="name">Tartiflette</div>
+  <div><img src="Photos/Tartiflette.jpg"></div>
+  <div>Tartiflette is a traditional dish made with potatoes, onions, and a rich, creamy sauce.</div>  
+  <div class="time">70m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">4</div>
+  <div class="name"><a href="https://www.marmiton.org/recettes/recette_canneles-bordelais_11439.aspx">Cannelés Bordelais</a></div>
+  <div><img src="Photos/Cannele Bordelais.jpg"></div>
+  <div>Cannelé Bordelais is a traditional pastry from Bordeaux, known for its caramelized, crunchy exterior and soft, custard-like interior, flavored with rum and vanilla.</div>  
+  <div class="time">90m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">5</div>
+  <div class="name">Omelette</div>
+  <div><img src="Photos/Omelette.jpg"></div>
+  <div>An omelette is a versatile egg dish made by beating eggs, cooking them in a pan, and often folding them around fillings such as cheese, vegetables, or meats.</div>  
+  <div class="time">20m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">6</div>
+  <div class="name">Raclette</div>
+  <div><img src="Photos/Raclette.jpg"></div>
+  <div>Raclette is a traditional Swiss dish made with melted cheese and various accompaniments such as potatoes, onions, and cured meats.</div>  
+  <div class="time">40m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">7</div>
+  <div class="name">Madeleines</div>
+  <div><img src="Photos/Madeleines.jpg"></div> 
+  <div>Madeleines are small, sponge-like cakes made with a light, airy texture and a distinctive shell shape.</div>  
+  <div class="time">30m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">8</div>
+  <div class="name">Profiteroles</div>
+  <div><img src="Photos/Profiteroles.jpg"></div>
+  <div>Profiteroles are small, puffed pastries filled with cream or ice cream and topped with a chocolate or caramel sauce.</div>  
+  <div class="time">25m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">9</div>
+  <div class="name">Mayonnaise</div>
+  <div><img src="Photos/Mayonnaise.jpg"></div>
+  <div>Mayonnaise is a creamy sauce made from egg yolks, oil, and vinegar or lemon juice.</div>  
+  <div class="time">10m</div>
+  <div>Sauce</div>
+</div>
+
+<div class="container">
+  <div class="number">10</div>
+  <div class="name">Ratatouille</div>
+  <div><img src="Photos/Ratatouille.jpg"></div>
+  <div>Ratatouille is a vegetable stew made with eggplant, zucchini, tomatoes, and herbs.</div>  
+  <div class="time">45m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">11</div>
+  <div class="name">Crème Brulée</div>
+  <div><img src="Photos/Creme Brulee.jpg"></div>
+  <div>Crème brûlée is a classic dessert featuring a rich, creamy custard base topped with a crisp, caramelized sugar crust.</div>  
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">12</div>
+  <div class="name">Moules Frites</div>
+  <div><img src="Photos/Moules Frites.jpg"></div>
+  <div>Moules frites is a classic Belgian dish of fresh mussels cooked in a flavorful broth, typically served with crispy fries.</div>  
+  <div class="time">30m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">13</div>
+  <div class="name">Croque Monsieur/Madame</div>
+  <div><img src="Photos/CroqueMR.jpg"></div>
+  <div>Croque Monsieur is a classic sandwich made with ham and cheese, grilled until golden and crispy, while Croque Madame is the same but topped with a fried egg.</div>
+  <div class="time">20m</div>
+  <div>Snack</div>
+</div>
+
+<div class="container">
+  <div class="number">14</div>
+  <div class="name">Bananes Flambées</div>
+  <div><img src="Photos/Bananes Flambées.jpg"></div>
+  <div>Bananes cooked with burning alcohol to imbue with the taste and eliminate all alcohol molecules so even children can eat it without danger (served while burning)</div>  
+  <div class="time">30m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">15</div>
+  <div class="name">Fois Gras</div>
+  <div><img src="Photos/Fois Gras.jpg"></div>
+  <div>Fois gras is a rich and luxurious delicacy made from the liver of a duck or goose, typically served as an appetizer.</div>
+  <div class="time">45m</div>
+  <div>Appetizer</div>
+</div>
+
+<div class="container">
+  <div class="number">16</div>
+  <div class="name">Choucroute</div>
+  <div><img src="Photos/Choucroute.jpg"></div>
+  <div>Choucroute is a dish consisting of sauerkraut and various meats, typically served with potatoes.</div>
+  <div class="time">90m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">17</div>
+  <div class="name">Oeuf poché</div>
+  <div><img src="Photos/Oeuf poché.jpg"></div>
+  <div>An egg cooked without it's shell with solid white and liquid yellow falling on a toast</div>  
+  <div class="time">20m</div>
+  <div>Breakfast</div>
+</div>
+
+<div class="container">
+  <div class="number">18</div>
+  <div class="name">Mousse au Chocolat</div>
+  <div><img src="Photos/Mousse au chocolat.jpg"></div>
+  <div>Mousse au chocolat is a light and airy dessert made with whipped cream and melted chocolate, often served chilled.</div>  
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">19</div>
+  <div class="name">Gaufre</div>
+  <div><img src="Photos/Gaufres.jpg"></div>
+  <div>Gaufre is a traditional Belgian waffle, typically made with a yeasted dough and served with sugar or syrup.</div>  
+  <div class="time">30m</div>
+  <div>Snack</div>
+</div>
+
+<div class="container">
+  <div class="number">20</div>
+  <div class="name">Flan Patissier</div>
+  <div><img src="Photos/Flan.jpg"></div>
+  <div>Flan patissier is a classic pastry with a creamy custard filling, often served with a caramelized sugar topping.</div>
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">21</div>
+  <div class="name">Galette des Rois</div>
+  <div><img src="Photos/Galette des rois.jpg"></div>
+  <div>Galette des Rois is a traditional French puff pastry cake filled with almond cream, celebrated during Epiphany with a hidden fève to crown a “king” or “queen” for the day.</div>  
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">22</div>
+  <div class="name">Meringues</div>
+  <div><img src="Photos/Meringues.jpg"></div>
+  <div>Meringues are light and airy confections made from whipped egg whites and sugar, often topped with a layer of caramelized sugar.</div>  
+  <div class="time">30m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">23</div>
+  <div class="name">Pain Perdu</div>
+  <div><img src="Photos/Pain Perdu.jpg"></div>
+  <div>Pieces of bread dipped in an egg, milk, sugar mixture and then toasted. It is a fast and cheap meal made of old bread and cheap ingredients.</div>  
+  <div class="time">20m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">24</div>
+  <div class="name">Oeuf Mimosa</div>
+  <div><img src="Photos/Oeuf Mimosa.jpg"></div>
+  <div>Oeuf mimosa is a simple yet elegant breakfast dish consisting of a poached egg served on a slice of toast with a light sauce.</div>  
+  <div class="time">20m</div>
+  <div>Breakfast</div>
+</div>
+
+<div class="container">
+  <div class="number">25</div>
+  <div class="name">Tarte aux Pommes</div>
+  <div><img src="Photos/Tartes aux Pommes.jpg"></div>
+  <div>Tarte aux pommes is a apple tart made with thinly sliced apples arranged in a circle on a buttery pastry crust, often served with vanilla ice cream.</div>  
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">26</div>
+  <div class="name">Gratin Dauphinois</div>
+  <div><img src="Photos/Gratin Dauphinois.jpg"></div>
+  <div>Gratin dauphinois is a creamy casserole made with sliced potatoes, cream, and cheese, baked until golden and bubbly.</div>
+  <div class="time">45m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">27</div>
+  <div class="name">Financiers</div>
+  <div><img src="Photos/Financiers.jpg"></div>
+  <div>Financiers are small, dense cakes made with ground almonds and butter, often flavored with vanilla and served as a sweet treat.</div>
+  <div class="time">30m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">28</div>
+  <div class="name">Charlotte aux Fraises</div>
+  <div><img src="Photos/Charlotte aux fraises.jpg"></div>
+  <div>Charlotte aux fraises is a dessert made with layers of sponge cake, fresh strawberries, and a light custard sauce.</div>
+  <div class="time">45m</div>
+  <div>Dessert</div>
+</div>
+
+<div class="container">
+  <div class="number">29</div>
+  <div class="name">Magret de Canard</div>
+  <div><img src="Photos/Magret de Canard.jpg"></div>
+  <div>Magret de canard is a dish made from the breast of a duck, typically served with a cherry or red wine sauce.</div>
+  <div class="time">25m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">30</div>
+  <div class="name">Confit de Canard</div>
+  <div><img src="Photos/Confit de Canard.jpg"></div>
+  <div>Confit de canard is a dish made by slowly cooking duck legs in their own fat until tender and flavorful.</div>
+  <div class="time">90m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">31</div>
+  <div class="name">Chouquettes</div>
+  <div><img src="Photos/Chouquettes.jpg"></div>
+  <div>Chouquettes are small, crispy pastries made from choux pastry and filled with cream or custard.</div>
+  <div class="time">30m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">32</div>
+  <div class="name">Hachis Parmentier</div>
+  <div><img src="Photos/Hachis Parmentier.jpg"></div>
+  <div>Hachis parmentier is a dish made with potatoes, onions, and a rich, creamy sauce.</div>
+  <div class="time">45m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">33</div>
+  <div class="name">Carbonnades Flamandes</div>
+  <div><img src="Photos/Carbonnade Flamande.jpg Flamandes.jpg"></div>
+  <div>Carbonnades flamandes is a hearty Belgian stew made with beef, onions, and a rich beer-based sauce.</div>
+  <div class="time">90m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">34</div>
+  <div class="name">Bread Pudding</div>
+  <div><img src="Photos/Bread Pudding.jpg"></div>
+  <div>Bread pudding is a sweet dessert made from stale bread soaked in a custard mixture and baked until golden.</div>
+  <div class="time">45m</div>
+  <div>Dish</div>
+</div>
+
+
+<div class="container">
+  <div class="number">35</div>
+  <div class="name">Croziflette</div>
+  <div><img src="Photos/Croziflette.jpg"></div>
+  <div>Croziflette is a traditional French dish made with croissants, potatoes, and a rich, creamy sauce.</div>  
+  <div class="time">45m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">36</div>
+  <div class="name">Filet Mignon</div>
+  <div><img src="Photos/Filet Mignon.jpg"></div>
+  <div>Filet mignon is a highly prized cut of beef known for its tenderness and mild flavor, typically sourced from the smaller end of the beef tenderloin.</div>  
+  <div class="time">25m</div>
+  <div>Dish</div>
+</div>
+
+<div class="container">
+  <div class="number">37</div>
+  <div class="name">Croissant</div>
+  <div><img src="Photos/Croissant.jpg"></div>
+  <div>Croissants are buttery, flaky pastries made from laminated dough, often enjoyed for breakfast or as a snack.</div>  
+  <div class="time">30m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">38</div>
+  <div class="name">Pain au Chocolat</div>
+  <div><img src="Photos/Pain au Chocolat.jpg"></div>
+  <div>Pain au chocolat are pastries made with a buttery, flaky dough and filled with dark chocolate.</div>  
+  <div class="time">20m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">39</div>
+  <div class="name">Chausson aux Pommes</div>
+  <div><img src="Photos/Chausson aux pommes.jpg"></div>
+  <div>Chausson aux pommes, or French apple turnovers, are flaky pastries filled with spiced apple filling, celebrated for their delicious taste and rich history.</div>  
+  <div class="time">45m</div>
+  <div>Pastry</div>
+</div>
+
+<div class="container">
+  <div class="number">40</div>
+  <div class="name">Crepes</div>
+  <div><img src="Photos/Crepes.jpg"></div>
+  <div>Crepes are thin, versatile pancakes that can be filled with a variety of sweet or savory ingredients, making them perfect for any meal.</div>  
+  <div class="time">30m</div>
+  <div>Breakfast/snack/dish</div>
+</div>
+</div>
+</body>
 </html>
-<h1></h>
+
